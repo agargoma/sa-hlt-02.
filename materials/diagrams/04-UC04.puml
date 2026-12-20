@@ -1,0 +1,52 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 12
+skinparam BoxPadding 4
+skinparam maxMessageSize 325
+skinparam dpi 210
+autonumber
+actor "Врач" as D
+boundary "Кабинет\nполучателя" as UI
+control "Сервер\nHLT-02" as API
+database "База данных" as DB
+collections "Хранилище\nPDF" as S
+D -> UI : Открыть R42, V2
+UI -> API : I2 · HTTPS sync\nGET /results/R42/versions/V2/pdf\nBearer token, request_id
+API -> API : Проверить сессию, определить D7
+API -> DB : I4 · SQL sync · Проверить право и согласие\nD7, R42, V2, время сервера
+DB --> API : I4 · Ключ файла, отказ или ошибка
+break Не удалось проверить доступ
+  API --> UI : I2 · 503 UNAVAILABLE, request_id
+  UI --> D : Повторите попытку позже
+end
+opt Доступ разрешён
+  API -> S : I5 · HTTPS sync · GET по object_key
+  S --> API : I5 · PDF в буфер или ошибка чтения
+end
+group Аудит по request_id, D7, R42 и V2
+  alt Отказ при первой проверке
+    API -> DB : I4 · SQL sync · Записать DENY и причину
+  else Сбой чтения или тайм-аут 5 с
+    API -> DB : I4 · SQL sync · Записать ERROR и причину
+  else PDF получен
+    API -> DB : I4 · SQL sync · В одной транзакции повторно\nпроверить право и согласие, записать\nALLOW при доступе или DENY при отказе
+  end
+  DB --> API : I4 · Решение после COMMIT или сбой
+end
+alt ALLOW записан
+  API --> UI : I2 · 200 application/pdf\nCache-Control: no-store
+  UI --> D : Показать первую страницу V2
+else DENY записан, в том числе при отзыве во время загрузки
+  API --> UI : I2 · 403 ACCESS_DENIED, request_id
+  UI --> D : Нет доступа. Обратитесь к пациенту
+else ERROR или сбой проверки, записи или COMMIT
+  API --> UI : I2 · 503 UNAVAILABLE, request_id
+  UI --> D : Документ временно недоступен. Повторить
+end
+@enduml

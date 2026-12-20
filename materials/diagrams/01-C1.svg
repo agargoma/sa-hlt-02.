@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="490" viewBox="0 0 1040 490"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#222"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<rect x="364" y="10" width="312" height="80" stroke="#222" stroke-width="1.8"  fill="white"/>
+<text x="520.0" y="45.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Система клиники</text>
+<text x="520.0" y="70.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Передаёт данные лаборатории</text>
+<rect x="321" y="198" width="398" height="100" stroke="#222" stroke-width="1.8"  fill="white"/>
+<text x="520.0" y="231.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">HLT-02</text>
+<text x="520.0" y="256.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Результаты, согласия и права</text>
+<text x="520.0" y="281.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Выдача PDF и аудит</text>
+<rect x="4" y="208" width="180" height="80" stroke="#222" stroke-width="1.8"  fill="white"/>
+<text x="94.0" y="243.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Пациент</text>
+<text x="94.0" y="268.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Владелец данных</text>
+<rect x="852" y="208" width="184" height="80" stroke="#222" stroke-width="1.8"  fill="white"/>
+<text x="944.0" y="243.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Получатель</text>
+<text x="944.0" y="268.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Врач, страховая</text>
+<rect x="356" y="396" width="328" height="84" stroke="#222" stroke-width="1.8"  fill="white"/>
+<text x="520.0" y="433.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Сотрудник</text>
+<text x="520.0" y="458.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Поддержка, администратор, ИБ</text>
+<polyline points="520,90 520,198" stroke="#222" fill="none" stroke-width="1.9" marker-end="url(#tip)"/>
+<text x="520.0" y="144.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111"></text>
+<text x="538" y="137" text-anchor="start" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">I3  sync</text>
+<text x="538" y="162" text-anchor="start" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Версия и PDF</text>
+<polyline points="184,248 321,248" stroke="#222" fill="none" stroke-width="1.9" marker-end="url(#tip)"/>
+<text x="252.5" y="239.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">I1  sync</text>
+<text x="252" y="275" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Права</text>
+<polyline points="852,248 719,248" stroke="#222" fill="none" stroke-width="1.9" marker-end="url(#tip)"/>
+<text x="785.5" y="239.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">I2  sync</text>
+<text x="786" y="275" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Просмотр</text>
+<polyline points="520,396 520,298" stroke="#222" fill="none" stroke-width="1.9" marker-end="url(#tip)"/>
+<text x="520.0" y="338.0" text-anchor="middle" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111"></text>
+<text x="538" y="341" text-anchor="start" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">I6  sync</text>
+<text x="538" y="366" text-anchor="start" font-family="Calibri,Arial,sans-serif" font-size="19" font-weight="400" fill="#111">Роль и статус</text>
+</svg>
